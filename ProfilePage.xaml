@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BudgetBuddy.Views.ProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="My Profile"
+    BackgroundColor="{StaticResource AppBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Style="{StaticResource PageTitle}" Text="My Profile" />
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+
+                    <!-- Image element: profile photo chosen by the user -->
+                    <Image
+                        x:Name="ProfileImage"
+                        Aspect="AspectFill"
+                        HeightRequest="120"
+                        HorizontalOptions="Center"
+                        SemanticProperties.Description="Profile photo"
+                        Source="budgetbuddy_logo.png"
+                        WidthRequest="120" />
+
+                    <Button
+                        BackgroundColor="White"
+                        BorderColor="{StaticResource AppPrimary}"
+                        BorderWidth="1"
+                        Clicked="OnChoosePhotoClicked"
+                        CornerRadius="12"
+                        HeightRequest="44"
+                        Text="Choose photo"
+                        TextColor="{StaticResource AppPrimary}" />
+
+                    <Label Style="{StaticResource BodyText}" Text="Display name" />
+                    <Entry
+                        x:Name="NameEntry"
+                        MaxLength="40"
+                        Placeholder="Your name"
+                        Style="{StaticResource FormEntry}" />
+
+                    <Label Style="{StaticResource BodyText}" Text="Monthly budget" />
+                    <Entry
+                        x:Name="BudgetEntry"
+                        Keyboard="Numeric"
+                        MaxLength="10"
+                        Placeholder="For example 1000"
+                        Style="{StaticResource FormEntry}" />
+
+                    <Label Style="{StaticResource BodyText}" Text="Tracking since" />
+                    <DatePicker x:Name="StartDatePicker" Style="{StaticResource FormDatePicker}" />
+
+                    <Label Style="{StaticResource BodyText}" Text="About me" />
+                    <Editor
+                        x:Name="BioEditor"
+                        AutoSize="TextChanges"
+                        HeightRequest="100"
+                        MaxLength="300"
+                        Placeholder="Tell us a little about your money goals"
+                        TextColor="{StaticResource AppText}" />
+
+                    <HorizontalStackLayout Spacing="8">
+                        <CheckBox x:Name="ReminderCheckBox" Color="{StaticResource AppPrimary}" />
+                        <Label Style="{StaticResource RowText}" Text="Weekly spending reminder" />
+                    </HorizontalStackLayout>
+
+                    <Button
+                        Clicked="OnSaveProfileClicked"
+                        Style="{StaticResource PrimaryButton}"
+                        Text="Save profile" />
+
+                    <Label x:Name="StatusLabel" FontSize="14" IsVisible="False" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

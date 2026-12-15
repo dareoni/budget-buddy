@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BudgetBuddy.Views.AboutPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="About"
+    BackgroundColor="{StaticResource AppBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Image
+                HeightRequest="80"
+                HorizontalOptions="Center"
+                SemanticProperties.Description="BudgetBuddy logo"
+                Source="budgetbuddy_logo.png" />
+
+            <Label HorizontalOptions="Center" Style="{StaticResource PageTitle}" Text="BudgetBuddy" />
+            <Label
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                Style="{StaticResource BodyText}"
+                Text="A simple expense tracker that helps you see where your money goes." />
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Style="{StaticResource SectionTitle}" Text="App information" />
+                    <Label Style="{StaticResource BodyText}" Text="Version 3.0 (Week 7 SQLite app)" />
+                    <Label Style="{StaticResource BodyText}" Text="Built with .NET MAUI and XAML" />
+                    <Label Style="{StaticResource BodyText}" Text="By Oluwadare Oni | SWDV 665" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Style="{StaticResource SectionTitle}" Text="Where your data is saved" />
+                    <Label Style="{StaticResource BodyText}" Text="SQLite database file: BudgetBuddy.db3" />
+                    <Label x:Name="ExpenseCountLabel" Style="{StaticResource BodyText}" />
+                    <Label x:Name="GoalCountLabel" Style="{StaticResource BodyText}" />
+                    <Label x:Name="ProfileCountLabel" Style="{StaticResource BodyText}" />
+                    <Label x:Name="FolderLabel" FontSize="12" Style="{StaticResource BodyText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Style="{StaticResource SectionTitle}" Text="Coming next" />
+                    <Label Style="{StaticResource BodyText}" Text="Week 8: advanced MAUI app development" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button
+                Clicked="OnHomeClicked"
+                Style="{StaticResource PrimaryButton}"
+                Text="Back to Home" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

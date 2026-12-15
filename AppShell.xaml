@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="BudgetBuddy.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:BudgetBuddy.Views"
+    Title="BudgetBuddy"
+    Shell.FlyoutBehavior="Flyout"
+    Shell.BackgroundColor="#4F46E5"
+    Shell.ForegroundColor="White"
+    Shell.TitleColor="White"
+    Shell.FlyoutBackgroundColor="White">
+
+    <!--
+        Six pages. Each one appears in the flyout menu (the hamburger icon),
+        and every page except Home also has a "Home" button in its top bar.
+        The Route names are used by NavigationHelper (GoToAsync("//HomePage")).
+    -->
+    <ShellContent
+        Title="Home"
+        Route="HomePage"
+        ContentTemplate="{DataTemplate views:HomePage}" />
+
+    <ShellContent
+        Title="Add Expense"
+        Route="AddExpensePage"
+        ContentTemplate="{DataTemplate views:AddExpensePage}" />
+
+    <ShellContent
+        Title="All Expenses"
+        Route="ExpenseListPage"
+        ContentTemplate="{DataTemplate views:ExpenseListPage}" />
+
+    <ShellContent
+        Title="Savings Goals"
+        Route="GoalsPage"
+        ContentTemplate="{DataTemplate views:GoalsPage}" />
+
+    <ShellContent
+        Title="My Profile"
+        Route="ProfilePage"
+        ContentTemplate="{DataTemplate views:ProfilePage}" />
+
+    <ShellContent
+        Title="About"
+        Route="AboutPage"
+        ContentTemplate="{DataTemplate views:AboutPage}" />
+
+</Shell>

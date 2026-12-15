@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BudgetBuddy.Views.GoalsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:BudgetBuddy.Models"
+    Title="Savings Goals"
+    BackgroundColor="{StaticResource AppBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Style="{StaticResource PageTitle}" Text="Savings Goals" />
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Style="{StaticResource SectionTitle}" Text="New goal" />
+
+                    <Label Style="{StaticResource BodyText}" Text="Goal name" />
+                    <Entry
+                        x:Name="GoalNameEntry"
+                        MaxLength="50"
+                        Placeholder="For example: Emergency fund"
+                        Style="{StaticResource FormEntry}" />
+
+                    <Label Style="{StaticResource BodyText}" Text="Target amount" />
+                    <Entry
+                        x:Name="TargetAmountEntry"
+                        Keyboard="Numeric"
+                        MaxLength="10"
+                        Placeholder="For example 500"
+                        Style="{StaticResource FormEntry}" />
+
+                    <Label Style="{StaticResource BodyText}" Text="Reach it by" />
+                    <DatePicker x:Name="TargetDatePicker" Style="{StaticResource FormDatePicker}" />
+
+                    <Label Style="{StaticResource BodyText}" Text="Why does this goal matter? (optional)" />
+                    <Editor
+                        x:Name="MotivationEditor"
+                        AutoSize="TextChanges"
+                        HeightRequest="90"
+                        MaxLength="250"
+                        Placeholder="Write a short reminder to keep you motivated"
+                        TextColor="{StaticResource AppText}" />
+
+                    <HorizontalStackLayout Spacing="8">
+                        <CheckBox x:Name="AlreadyAchievedCheckBox" Color="{StaticResource AppPrimary}" />
+                        <Label Style="{StaticResource RowText}" Text="Already achieved" />
+                    </HorizontalStackLayout>
+
+                    <Button
+                        Clicked="OnSaveGoalClicked"
+                        Style="{StaticResource PrimaryButton}"
+                        Text="Save goal" />
+
+                    <Label x:Name="StatusLabel" FontSize="14" IsVisible="False" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Style="{StaticResource SectionTitle}" Text="My goals" />
+            <Label
+                x:Name="EmptyLabel"
+                IsVisible="False"
+                Style="{StaticResource BodyText}"
+                Text="No goals saved yet." />
+
+            <!-- One card per saved goal (read from the SQLite Goal table) -->
+            <VerticalStackLayout x:Name="GoalsLayout" Spacing="12">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Goal">
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Style="{StaticResource SectionTitle}" Text="{Binding Name}" />
+                                <Label Style="{StaticResource BodyText}" Text="{Binding TargetText}" />
+                                <Label
+                                    IsVisible="{Binding HasMotivation}"
+                                    Style="{StaticResource BodyText}"
+                                    Text="{Binding Motivation}" />
+                                <HorizontalStackLayout Spacing="8">
+                                    <CheckBox
+                                        CheckedChanged="OnAchievedChanged"
+                                        Color="{StaticResource AppPrimary}"
+                                        IsChecked="{Binding Achieved, Mode=OneWay}" />
+                                    <Label Style="{StaticResource RowText}" Text="Achieved" />
+                                </HorizontalStackLayout>
+                                <Button
+                                    BackgroundColor="White"
+                                    BorderColor="{StaticResource AppDanger}"
+                                    BorderWidth="1"
+                                    Clicked="OnDeleteGoalClicked"
+                                    CornerRadius="12"
+                                    HeightRequest="40"
+                                    Text="Delete"
+                                    TextColor="{StaticResource AppDanger}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

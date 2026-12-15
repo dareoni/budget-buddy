@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BudgetBuddy.Views.AddExpensePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Add Expense"
+    BackgroundColor="{StaticResource AppBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Style="{StaticResource PageTitle}" Text="Add Expense" />
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Style="{StaticResource SectionTitle}" Text="New expense" />
+
+                    <!-- Entry elements -->
+                    <Label Style="{StaticResource BodyText}" Text="Description" />
+                    <Entry
+                        x:Name="DescriptionEntry"
+                        MaxLength="60"
+                        Placeholder="What did you buy?"
+                        Style="{StaticResource FormEntry}" />
+
+                    <Label Style="{StaticResource BodyText}" Text="Amount" />
+                    <Entry
+                        x:Name="AmountEntry"
+                        Keyboard="Numeric"
+                        MaxLength="10"
+                        Placeholder="For example 12.50"
+                        Style="{StaticResource FormEntry}" />
+
+                    <Label Style="{StaticResource BodyText}" Text="Category" />
+                    <Picker
+                        x:Name="CategoryPicker"
+                        Title="Choose a category"
+                        Style="{StaticResource FormPicker}">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Food</x:String>
+                                <x:String>Transport</x:String>
+                                <x:String>Shopping</x:String>
+                                <x:String>Bills</x:String>
+                                <x:String>Other</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <!-- DatePicker element -->
+                    <Label Style="{StaticResource BodyText}" Text="Date" />
+                    <DatePicker x:Name="ExpenseDatePicker" Style="{StaticResource FormDatePicker}" />
+
+                    <!-- CheckBox element -->
+                    <HorizontalStackLayout Spacing="8">
+                        <CheckBox x:Name="RecurringCheckBox" Color="{StaticResource AppPrimary}" />
+                        <Label Style="{StaticResource RowText}" Text="This is a recurring expense" />
+                    </HorizontalStackLayout>
+
+                    <!-- Editor element -->
+                    <Label Style="{StaticResource BodyText}" Text="Notes (optional)" />
+                    <Editor
+                        x:Name="NotesEditor"
+                        AutoSize="TextChanges"
+                        HeightRequest="100"
+                        MaxLength="300"
+                        Placeholder="Add any extra details here"
+                        TextColor="{StaticResource AppText}" />
+
+                    <Button
+                        Clicked="OnSaveExpenseClicked"
+                        Style="{StaticResource PrimaryButton}"
+                        Text="Save expense" />
+
+                    <Label x:Name="StatusLabel" FontSize="14" IsVisible="False" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button
+                BackgroundColor="White"
+                BorderColor="{StaticResource AppPrimary}"
+                BorderWidth="1"
+                Clicked="OnViewExpensesClicked"
+                CornerRadius="12"
+                HeightRequest="48"
+                Text="View all expenses"
+                TextColor="{StaticResource AppPrimary}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

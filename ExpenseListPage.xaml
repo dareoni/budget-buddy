@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BudgetBuddy.Views.ExpenseListPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:BudgetBuddy.Models"
+    Title="All Expenses"
+    BackgroundColor="{StaticResource AppBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Style="{StaticResource PageTitle}" Text="All Expenses" />
+            <Label x:Name="TotalLabel" Style="{StaticResource BodyText}" />
+
+            <Label
+                x:Name="EmptyLabel"
+                IsVisible="False"
+                Style="{StaticResource BodyText}"
+                Text="Nothing saved yet. Use Add Expense to create your first entry." />
+
+            <!-- One card per saved expense (read from the SQLite Expense table) -->
+            <VerticalStackLayout x:Name="ExpensesLayout" Spacing="12">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Expense">
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="6">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Grid.Column="0" Style="{StaticResource SectionTitle}" Text="{Binding Description}" />
+                                    <Label Grid.Column="1" Style="{StaticResource BigNumber}" FontSize="20" Text="{Binding AmountText}" />
+                                </Grid>
+                                <Label Style="{StaticResource BodyText}" Text="{Binding DetailsText}" />
+                                <Label
+                                    IsVisible="{Binding HasNotes}"
+                                    Style="{StaticResource BodyText}"
+                                    Text="{Binding Notes}" />
+                                <Button
+                                    BackgroundColor="White"
+                                    BorderColor="{StaticResource AppDanger}"
+                                    BorderWidth="1"
+                                    Clicked="OnDeleteClicked"
+                                    CornerRadius="12"
+                                    HeightRequest="40"
+                                    Text="Delete"
+                                    TextColor="{StaticResource AppDanger}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Button
+                Clicked="OnAddExpenseClicked"
+                Style="{StaticResource PrimaryButton}"
+                Text="Add expense" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

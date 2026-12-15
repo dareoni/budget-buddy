@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BudgetBuddy.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:BudgetBuddy.Models"
+    Title="Home"
+    BackgroundColor="{StaticResource AppBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- Image element: app logo -->
+            <Image
+                HeightRequest="96"
+                HorizontalOptions="Center"
+                SemanticProperties.Description="BudgetBuddy logo"
+                Source="budgetbuddy_logo.png" />
+
+            <Label x:Name="GreetingLabel" Style="{StaticResource PageTitle}" HorizontalOptions="Center" />
+            <Label
+                HorizontalOptions="Center"
+                Style="{StaticResource BodyText}"
+                Text="Your spending overview for this month." />
+
+            <!-- Summary cards -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Border Grid.Column="0" Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Style="{StaticResource BodyText}" Text="Spent" />
+                        <Label x:Name="SpentLabel" Style="{StaticResource BigNumber}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Style="{StaticResource BodyText}" Text="Left" />
+                        <Label x:Name="LeftLabel" Style="{StaticResource BigNumber}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Budget progress -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label x:Name="BudgetLabel" Style="{StaticResource SectionTitle}" />
+                    <ProgressBar x:Name="BudgetProgress" ProgressColor="{StaticResource AppPrimary}" />
+                    <Label x:Name="BudgetPercentLabel" Style="{StaticResource BodyText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Recent expenses (read from the SQLite Expense table) -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Style="{StaticResource SectionTitle}" Text="Recent expenses" />
+
+                    <Label
+                        x:Name="NoExpensesLabel"
+                        IsVisible="False"
+                        Style="{StaticResource BodyText}"
+                        Text="No expenses saved yet. Add your first one!" />
+
+                    <VerticalStackLayout x:Name="RecentLayout" Spacing="10">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:Expense">
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                    <Label Grid.Row="0" Grid.Column="0" Style="{StaticResource RowText}" Text="{Binding Description}" />
+                                    <Label Grid.Row="0" Grid.Column="1" Style="{StaticResource RowText}" Text="{Binding AmountText}" />
+                                    <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource BodyText}" Text="{Binding DetailsText}" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Goals summary -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Style="{StaticResource SectionTitle}" Text="Savings goals" />
+                    <Label x:Name="GoalsSummaryLabel" Style="{StaticResource BodyText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Quick links to the other pages -->
+            <Label Style="{StaticResource SectionTitle}" Text="Go to" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto,Auto" RowSpacing="12">
+                <Button Grid.Row="0" Grid.Column="0" Clicked="OnAddExpenseClicked" Style="{StaticResource PrimaryButton}" Text="Add expense" />
+                <Button Grid.Row="0" Grid.Column="1" Clicked="OnAllExpensesClicked" Style="{StaticResource PrimaryButton}" Text="All expenses" />
+                <Button Grid.Row="1" Grid.Column="0" Clicked="OnGoalsClicked" Style="{StaticResource PrimaryButton}" Text="Savings goals" />
+                <Button Grid.Row="1" Grid.Column="1" Clicked="OnProfileClicked" Style="{StaticResource PrimaryButton}" Text="My profile" />
+                <Button Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Clicked="OnAboutClicked" Style="{StaticResource PrimaryButton}" Text="About" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
